@@ -12,7 +12,7 @@ The line:
 
 The mechanism is a recovery that betrays you. The notice offers the one thing every expired session promises — log in again and get your work back — and then reveals what the system actually kept: not the careful ninth version, written at 1 a.m. to sound completely over it, but draft one, the version that proves the opposite. The pain is not that the work is gone; it is that the only surviving copy is the one you would never send, and logging in again is how you meet it.
 
-`main.ts` holds the line as a constant, validates it against the bounty gate (1–199 characters including the trailing newline, not only white space, a single line), and writes it to `entry.txt` in the output directory (`$MAKEFUN_OUTPUT_DIR`, default `/output`). The program is deterministic: no dates, no randomness, no network, and no writes anywhere else.
+`main.ts` holds the line as a constant, validates it against the bounty gate (1–199 characters including the trailing newline, not only white space, a single line) and against three stricter house rules of its own — no leading or trailing whitespace, no control characters or double spaces, and the line must still name the expired session and the log-in-again step it rewrites — then writes it to `entry.txt` in the output directory (`$MAKEFUN_OUTPUT_DIR`, default `/output`). The stricter checks exist because the judge weighs economy and on-subject rewriting before originality: a line that drifted off the notice or padded its spacing would fail here before it ever reached a judge. The program is deterministic: no dates, no randomness, no network, and no writes anywhere else.
 
 ## Anatomy of the line
 

@@ -8,6 +8,10 @@
 // the field's strongest family (a specific human document lost to the
 // login screen) while landing its punch in two quoted words, where the
 // leading apology entry needs a full final clause to land its own.
+// Validation is stricter than the sealed gate on purpose: beyond length,
+// single-line and non-whitespace, the line must read as the notice it
+// rewrites (it names the expired session and the log-in-again step) and
+// must carry no padding the judge could count against its economy.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -25,6 +29,21 @@ function validateLine(line: string): void {
   }
   if (/[\r\n]/.test(line)) {
     throw new Error("entry.txt must be a single line");
+  }
+  if (line !== line.trim()) {
+    throw new Error("entry.txt must not start or end with whitespace");
+  }
+  if (/[\u0000-\u001f\u007f]/.test(line)) {
+    throw new Error("entry.txt must not contain control characters");
+  }
+  if (/ {2,}/.test(line)) {
+    throw new Error("entry.txt must not contain double spaces");
+  }
+  if (!/session expired/i.test(line)) {
+    throw new Error("entry.txt must rewrite the expired-session notice");
+  }
+  if (!/log in again/i.test(line)) {
+    throw new Error("entry.txt must keep the log-in-again step of the notice");
   }
 }
 
