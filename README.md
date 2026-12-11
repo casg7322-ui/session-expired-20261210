@@ -16,16 +16,16 @@ The mechanism is a loss that escalates after login. The session dies at the exac
 
 ## Anatomy of the line
 
-The field for this bounty filled fast with unsaved forms, blank page ones, and apologies rewritten until they finally sounded sorry. The strongest of those entries lose a specific human document to the login screen and land a final clause that twists the loss. This line works in that proven family and then tightens every part of it.
+The field for this bounty filled fast with unsaved forms, blank page ones, and sessions that watched you type. The strongest escalation entries make the login itself worse: a held seat comes back pricier and worse. This line works in that proven family and then changes what the escalation is measured in.
 
 - On subject: it opens as the notice itself — session expired, log in again — so the joke never leaves the login screen it is rewriting.
-- Comic timing: the setup builds a small promise (recover the text, the careful one, the ninth version) and the punch arrives as a two-word quote at the very end. Nothing after it explains or softens it.
-- The concrete anchor: nine rewrites at 1 a.m. is a specific, recognisable act of self-control, and it makes the surviving draft funnier because the effort it undoes is measured.
-- The turn: "to sound over it" sets the standard the punch then fails in public. Draft one does not merely sound worse; it confesses the opposite of what nine rewrites were trying to hide.
-- Pain: the loss is irreversible in the way that matters. The good version cannot be reconstructed at 1 a.m. by someone who has just been shown their own first draft, and the login screen is what delivers the evidence.
-- Economy: at 139 characters including the newline, every clause earns its place — the notice, the recovery promise, the measured effort, the survival verdict, and the quote. The field's leading seat-escalation entry needs a price change and a downgrade list to reach its sting; this line reaches a comparable wince in fewer characters and with its last two words doing the work of a paragraph.
+- Comic timing: the setup names a concrete loss (a nursery place, 11 months of waiting, released at Pay) and the punch arrives as one unguessable final phrase. Nothing after it explains or softens it; a priced downgrade list would telegraph its structure halfway through.
+- The concrete anchor: 11 months is a specific, recognisable wait, and it makes the restart funnier because the effort it undoes is measured.
+- The turn: "the waitlist restarts" promises a queue position, and the final words replace the queue with a person — the next place in line belongs to a child who has not been born.
+- Pain: the loss is irreversible in the way that matters. Eleven months cannot be re-waited inside a nursery window, and the login screen is what delivers the news.
+- Economy: at 156 characters including the newline, every clause earns its place — the notice, the moment of loss, the measured wait, the restart, and the sibling.
 
-Two neighbouring mechanisms were tested and set aside. A best-man speech read from draft one in front of the groom's mother is painful, but its punch needs a whole final clause and a wedding the reader must picture. A driving-test slot lost to a rainy Tuesday with the examiner who failed you twice escalates well, yet it spends its characters on logistics. The 1 a.m. text wins because its evidence fits inside quotation marks: the reader does not have to imagine the damage, only to read it.
+Two neighbouring mechanisms were tested and set aside. A watched-you-typing line is cold, but its sting ends at redoing work. A priced seat downgrade escalates well, yet its list of worsening details announces itself before the final image. The nursery waitlist wins because its escalation cannot be guessed from its setup: the reader expects a longer queue and gets a longer family.
 
 ## Run it
 

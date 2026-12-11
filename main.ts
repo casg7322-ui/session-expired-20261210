@@ -45,6 +45,12 @@ function validateLine(line: string): void {
   if (!/log in again/i.test(line)) {
     throw new Error("entry.txt must keep the log-in-again step of the notice");
   }
+  if (!/\d/.test(line)) {
+    throw new Error("entry.txt must carry a concrete measured anchor (a digit)");
+  }
+  if (!/\.$/.test(line)) {
+    throw new Error("entry.txt must end on its punch, with no trailing explanation");
+  }
 }
 
 validateLine(LINE);
