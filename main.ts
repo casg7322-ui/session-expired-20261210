@@ -1,53 +1,38 @@
-// Your Session Has Expired: The One-Line Version That Hurts — one line,
-// at most 199 characters: the expired-session notice rewritten to hurt.
-// Writes the line to entry.txt in the output directory and nothing else.
+// Entry for the make.fun one-line bounty
+// "Your Session Has Expired: The One-Line Version That Hurts".
 //
-// Mechanism: the system kept exactly one version of a 1 a.m. text — draft
-// one. The setup promises recovery of the text rewritten nine times to
-// sound over it; the final quoted words prove the opposite. It sharpens
-// the field's strongest family (a specific human document lost to the
-// login screen) while landing its punch in two quoted words, where the
-// leading apology entry needs a full final clause to land its own.
-// Validation is stricter than the sealed gate on purpose: beyond length,
-// single-line and non-whitespace, the line must read as the notice it
-// rewrites (it names the expired session and the log-in-again step) and
-// must carry no padding the judge could count against its economy.
+// The joke is an identity reveal that has already happened: the complaint
+// meant to be anonymous reached HR signed, with a photo attached. Nothing
+// can be unsent, and the last two words carry the whole sting.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "Your session expired. Log in again to recover the text you rewrote nine times at 1 a.m. to sound over it. Only draft one survived: 'u up?'";
+  "Your session expired. Log in again: your anonymous HR complaint was sent signed, with your employee photo.";
 
-function validateLine(line: string): void {
-  const total = line.length + 1; // trailing newline counts toward the gate
+function checkLine(line: string): void {
+  const total = line.length + 1; // trailing newline counts toward the cap
   if (total < 1 || total > 199) {
-    throw new Error(`entry.txt must be 1-199 characters incl. newline, got ${total}`);
+    throw new Error(`entry must be 1-199 chars incl. newline, got ${total}`);
   }
-  if (line.trim().length === 0) {
-    throw new Error("entry.txt must not be only whitespace");
+  if (line.trim().length === 0) throw new Error("entry is only whitespace");
+  if (line.includes("\n") || line.includes("\r")) {
+    throw new Error("entry must be a single line");
   }
-  if (/[\r\n]/.test(line)) {
-    throw new Error("entry.txt must be a single line");
+  if (line !== line.trim()) throw new Error("no leading/trailing whitespace");
+  if (line.includes("  ")) throw new Error("no double spaces");
+  const lower = line.toLowerCase();
+  if (!lower.includes("session expired")) {
+    throw new Error("entry must rewrite the expired-session notice");
   }
-  if (line !== line.trim()) {
-    throw new Error("entry.txt must not start or end with whitespace");
+  if (!lower.includes("log in again")) {
+    throw new Error("entry must include the log-in-again step");
   }
-  if (/[\u0000-\u001f\u007f]/.test(line)) {
-    throw new Error("entry.txt must not contain control characters");
-  }
-  if (/ {2,}/.test(line)) {
-    throw new Error("entry.txt must not contain double spaces");
-  }
-  if (!/session expired/i.test(line)) {
-    throw new Error("entry.txt must rewrite the expired-session notice");
-  }
-  if (!/log in again/i.test(line)) {
-    throw new Error("entry.txt must keep the log-in-again step of the notice");
-  }
+  if (!line.endsWith(".")) throw new Error("punch must land at the full stop");
 }
 
-validateLine(LINE);
+checkLine(LINE);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
