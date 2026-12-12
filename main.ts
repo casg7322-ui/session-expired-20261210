@@ -30,6 +30,19 @@ function checkLine(line: string): void {
     throw new Error("entry must include the log-in-again step");
   }
   if (!line.endsWith(".")) throw new Error("punch must land at the full stop");
+  // The reveal only works in this order: anonymity promised first, then
+  // undone. Guard it so an edit cannot quietly break the joke's timing.
+  const anonAt = lower.indexOf("anonymous");
+  const signedAt = lower.indexOf("signed");
+  if (anonAt === -1 || signedAt === -1 || signedAt < anonAt) {
+    throw new Error("the anonymous promise must precede its undoing");
+  }
+  // Keep the final clause punch-sized: the sting is the last image, and
+  // anything after it would explain the joke instead of landing it.
+  const finalClause = line.slice(line.lastIndexOf(", ") + 2);
+  if (finalClause.length > 40) {
+    throw new Error("final clause must stay a punch, not an explanation");
+  }
 }
 
 checkLine(LINE);
